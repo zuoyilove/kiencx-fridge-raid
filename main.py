@@ -6,8 +6,9 @@ high-protein breakfast a student can cook from a basic fridge.
 Pure standard library, no network, no randomness: the output is a
 fixed text, so every run is byte-identical.
 
-Gate (RULES.txt): /output/entry.txt must be UTF-8 text of 1 to 1000
-characters, not only white space. Verified here by assert + print.
+Gate (RULES.txt): the scorer wants /output/entry.txt as UTF-8 text of
+1 to 1000 characters, not only white space; the asserts below check
+that before anything is written.
 """
 
 import hashlib
@@ -51,8 +52,7 @@ def main() -> int:
     with open(path, "wb") as f:
         f.write(data)
     print(f"wrote {path}: {len(ENTRY)} chars, {len(data)} bytes, "
-          f"{len(ENTRY.split())} words")
-    print(f"md5: {hashlib.md5(data).hexdigest()}")
+          f"{len(ENTRY.split())} words, md5={hashlib.md5(data).hexdigest()}")
     return 0
 
 
